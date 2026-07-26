@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Deadline - Project Management</title>
+    <link rel="stylesheet" href="UserDashboard.css">
+    <link rel="stylesheet" href="UserProjectDeadline.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="projectdeadline-container">
+        <!-- Header with Back and Add Buttons -->
+        <div class="projectdeadline-header">
+            <button class="btn-back" onclick="goToDashboard()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </button>
+            <!--   
+            <h1 class="page-title">Project Deadline</h1>
+            <button class="btn-add" onclick="openDeadlineForm()">
+                <i class="fas fa-plus"></i>
+                Add Deadline
+            </button>
+            -->
+        </div>
+
+        <!-- Deadline Table -->
+        <div class="table-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Module Deadlines</h3>
+                    <span class="deadline-count" id="deadlineCount">0 Deadlines</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="deadlineTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Module Name</th>
+                                    <th>Deadline</th>
+                                    <th>Status</th>
+                                   
+                                </tr>
+                            </thead>
+                            <tbody id="deadlineBody">
+                                <!-- Deadlines will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="emptyState">
+                        <i class="fas fa-calendar-alt"></i>
+                        <p>No deadlines set yet. Click "Add Deadline" to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Deadline Modal -->
+        <div id="deadlineModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Module Deadline</h3>
+                    <button class="close-btn" onclick="closeDeadlineForm()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="deadlineForm">
+                        <div class="form-group">
+                            <label for="deadlineId">ID</label>
+                            <input type="text" id="deadlineId" name="deadlineId" required placeholder="Enter deadline ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="moduleName">Module Name</label>
+                            <input type="text" id="moduleName" name="moduleName" required placeholder="Enter module name">
+                        </div>
+                        <div class="form-group">
+                            <label for="deadlineDate">Deadline Date</label>
+                            <input type="date" id="deadlineDate" name="deadlineDate" required>
+                        </div>
+                        <div class="form-group">
+    <label for="status">Status</label>
+    <select id="status" name="status" required>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+    </select>
+</div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="closeDeadlineForm()">Cancel</button>
+                            <button type="submit" class="btn-primary">Add Deadline</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="UserProjectDeadline.js"></script>
+</body>
+</html>

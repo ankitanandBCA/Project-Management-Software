@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Documentation - Project Management</title>
+    <link rel="stylesheet" href="UserDashboard.css">
+    <link rel="stylesheet" href="UserProjectDocument.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="projectdocu-container">
+        <!-- Header with Back and Add Buttons -->
+        <div class="projectdocu-header">
+            <button class="btn-back" onclick="goToDashboard()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </button>
+            <h1 class="page-title">Project Documentation</h1>
+            <button class="btn-add" onclick="openDocumentForm()">
+                <i class="fas fa-plus"></i>
+                Add Document
+            </button>
+        </div>
+
+        <!-- Documentation Table -->
+        <div class="table-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Project Documents</h3>
+                    <span class="doc-count" id="docCount">0 Documents</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="documentTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Document Name</th>
+                                    <th>File</th>
+                                    <th>Action Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="documentBody">
+                                <!-- Documents will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="emptyState">
+                        <i class="fas fa-file-alt"></i>
+                        <p>No documents uploaded yet. Click "Add Document" to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Document Modal -->
+        <div id="documentModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add Project Document</h3>
+                    <button class="close-btn" onclick="closeDocumentForm()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="documentForm">
+                        <div class="form-group">
+                            <label for="docId">ID</label>
+                            <input type="text" id="docId" name="docId" required placeholder="Enter document ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="docName">Document Name</label>
+                            <input type="text" id="docName" name="docName" required placeholder="Enter document name">
+                        </div>
+                        <div class="form-group">
+                            <label for="docFile">File</label>
+                            <input type="file" id="docFile" name="docFile" required accept="*/*">
+                        </div>
+                        <div class="form-group">
+                            <label for="actionStatus">Action Status</label>
+                            <select id="actionStatus" name="actionStatus" required>
+                                <option value="">Select Status</option>
+                                <option value="complete">Complete</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="not-started">Not Started</option>
+                                <option value="good">Good</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="closeDocumentForm()">Cancel</button>
+                            <button type="submit" class="btn-primary" id="submitBtn">Add Document</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="UserProjectDocument.js"></script>
+</body>
+</html>

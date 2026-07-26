@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issues - Project Management</title>
+    <link rel="stylesheet" href="UserDashboard.css">
+    <link rel="stylesheet" href="UserReportIssue.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="reportissus-container">
+        <!-- Header with Back and Add Buttons -->
+        <div class="reportissus-header">
+            <button class="btn-back" onclick="goToDashboard()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </button>
+            
+            <h1 class="page-title">Report Issues</h1>
+            <button class="btn-add" onclick="openReportForm()">
+                <i class="fas fa-plus"></i>
+                Create Report Issue
+            </button>
+        </div>
+
+        <!-- Report Issues Table -->
+        <div class="table-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Reported Issues</h3>
+                    <span class="issue-count" id="issueCount">0 Issues</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="reportIssuesTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Roll No</th>
+                                    <th>Issue Name</th>
+                                    <th>File</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportIssuesBody">
+                                <!-- Report issues will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="emptyState">
+                        <i class="fas fa-bug"></i>
+                        <p>No issues reported yet. Click "Create Report Issue" to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Report Issue Modal -->
+        <div id="reportModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Create Report Issue</h3>
+                    <button class="close-btn" onclick="closeReportForm()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="reportForm">
+                        <div class="form-group">
+                            <label for="reportId">ID</label>
+                            <input type="text" id="reportId" name="reportId" required placeholder="Enter report ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="reportRoll">Roll No</label>
+                            <input type="text" id="reportRoll" name="reportRoll" required placeholder="Enter roll number">
+                        </div>
+                        <div class="form-group">
+                            <label for="issueName">Issue Name</label>
+                            <input type="text" id="issueName" name="issueName" required placeholder="Enter issue name">
+                        </div>
+                        <div class="form-group">
+                            <label for="issueFile">File</label>
+                            <input type="file" id="issueFile" name="issueFile" required accept="*/*">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="closeReportForm()">Cancel</button>
+                            <button type="submit" class="btn-primary">Create Report</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="UserReportIssue.js"></script>
+</body>
+</html>

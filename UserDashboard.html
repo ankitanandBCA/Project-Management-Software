@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Project Management Software</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>ProjectHub</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <a href="#" class="nav-link" data-page="dashboard">
+                            <i class="fas fa-home"></i>
+                            <span> User Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="UserTeamView.html" class="nav-link" data-page="team-view">
+                            <i class="fas fa-users"></i>
+                            <span>Team View</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="UserAssignTask.html" class="nav-link" data-page="assign-task">
+                            <i class="fas fa-tasks"></i>
+                            <span>Assign Task</span>
+                        </a>
+                    </li>
+                       
+                    <li class="nav-item">
+                        <a href="UserKanban.html" class="nav-link" data-page="kanban">
+                            <i class="fas fa-columns"></i>
+                            <span>Kanban</span>
+                        </a>
+                    </li>
+                     
+                    <li class="nav-item">
+                        <a href="UserReportIssue.html" class="nav-link" data-page="report-issues">
+                            <i class="fas fa-bug"></i>
+                            <span>Report Issues</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="UserProjectDeadline.html" class="nav-link" data-page="project-deadline">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Project Deadline</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="UserProjectDocument.html" class="nav-link" data-page="project-documentation">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Project Documentation</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="UserGithub.html" class="nav-link" data-page="github-link" target="_blank">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub Link</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="page-title">User Dashboard</h2>
+                </div>
+               
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="content-area" id="content-area">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                  <div class="stat-card">
+    <div class="stat-icon blue">
+        <i class="fas fa-project-diagram"></i>
+    </div>
+
+    <div class="stat-info">
+        <h3 id="totalProjectCount">0</h3>
+        <p>Active Projects</p>
+    </div>
+</div>
+                   <div class="stat-card">
+    <div class="stat-icon green">
+        <i class="fas fa-check-circle"></i>
+    </div>
+    <div class="stat-info">
+        <h3 id="completedTaskCount">0</h3>
+        <p>Completed Tasks</p>
+    </div>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon orange">
+        <i class="fas fa-clock"></i>
+    </div>
+    <div class="stat-info">
+        <h3 id="pendingTaskCount">0</h3>
+        <p>Pending Tasks</p>
+    </div>
+</div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="member-count" id="memberCount">0 Members</span>
+                            <p>Team Members</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+               <!-- ================= Dashboard Content ================= -->
+<div class="content-area" id="content-area">
+
+    <!-- Top Button 
+    <div class="page-top">
+        <button class="btn-primary" id="openProjectModal">
+            <i class="fas fa-plus"></i> Add Project
+        </button>
+    </div>
+-->
+    <!-- ================= Project Table ================= -->
+    <div class="card">
+        <div class="card-header">
+            <h3>
+                <i class="fas fa-folder-open"></i>
+                Project List
+            </h3>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+
+                <table class="data-table" id="projectTable">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Project Name</th>
+                            <th>Built For</th>
+                            <th>Status</th>
+                            
+                        </tr>
+                    </thead>
+
+                    <tbody id="projectTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= Bottom Tables ================= -->
+
+
+</div>
+
+<!-- ================= Project Modal ================= -->
+
+<div class="modal" id="projectModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3>Add Project</h3>
+
+            <button class="close-btn" id="closeProjectModal">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <form id="projectForm">
+
+                <div class="form-group">
+                    <label>ID</label>
+                    <input
+                        type="number"
+                        id="projectId"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Project Name</label>
+                    <input
+                        type="text"
+                        id="projectName"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Built For</label>
+                    <input
+                        type="text"
+                        id="builtFor"
+                        placeholder="Hospital / College / Company"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+
+                    <select id="projectStatus">
+
+                        <option value="Complete">
+                            Complete
+                        </option>
+
+                        <option value="Not Complete">
+                            Not Complete
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        id="cancelProject">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-primary">
+
+                        Save Project
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="UserDashBoard.js"></script>
+    <script src="admindash.js"></script>
+</body>
+</html>

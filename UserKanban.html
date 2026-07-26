@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban - Project Management</title>
+    <link rel="stylesheet" href="UserDashboard.css">
+    <link rel="stylesheet" href="UserKanban.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="kanban-container">
+        <!-- Header with Back and Add Buttons -->
+        <div class="kanban-header">
+            <button class="btn-back" onclick="goToDashboard()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </button>
+                
+            <h1 class="page-title">Kanban Board</h1>
+            <button class="btn-add" onclick="openModuleForm()">
+                <i class="fas fa-plus"></i>
+                Add Module
+            </button>
+            
+        </div>
+
+        <!-- Kanban Grid -->
+        <div class="kanban-grid">
+            <!-- Progress Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-spinner"></i> In Progress</h3>
+                    <span class="task-count" id="progressCount">0 Modules</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="progressTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Roll Number</th>
+                                    <th>Module Name</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="progressBody">
+                                <!-- Progress modules will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="progressEmpty">
+                        <i class="fas fa-spinner"></i>
+                        <p>No modules in progress. Click "Add Module" to get started.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-check-circle"></i> Completed</h3>
+                    <span class="task-count" id="completeCount">0 Modules</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="completeTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Roll Number</th>
+                                    <th>Module Name</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="completeBody">
+                                <!-- Completed modules will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="completeEmpty">
+                        <i class="fas fa-check-circle"></i>
+                        <p>No completed modules yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Module Modal -->
+        <div id="moduleModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Module</h3>
+                    <button class="close-btn" onclick="closeModuleForm()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="moduleForm">
+                        <div class="form-group">
+                            <label for="moduleId">ID</label>
+                            <input type="text" id="moduleId" name="moduleId" required placeholder="Enter module ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="moduleRoll">Roll Number</label>
+                            <input type="text" id="moduleRoll" name="moduleRoll" required placeholder="Enter roll number">
+                        </div>
+                        <div class="form-group">
+                            <label for="moduleName">Module Name</label>
+                            <input type="text" id="moduleName" name="moduleName" required placeholder="Enter module name">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="closeModuleForm()">Cancel</button>
+                            <button type="submit" class="btn-primary">Add Module</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="UserKanban.js"></script>
+</body>
+</html>

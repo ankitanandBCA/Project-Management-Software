@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Software Launch</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+        /* ===========================
+   GOOGLE RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:linear-gradient(135deg,#020617,#0F172A,#1D4ED8);
+
+    color:#fff;
+
+}
+
+/* ===========================
+   Animated Background
+=========================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-1;
+
+}
+
+.background span{
+
+    position:absolute;
+
+    display:block;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:rgba(0,229,255,.25);
+
+    animation:float 18s linear infinite;
+
+}
+
+.background span:nth-child(1){left:8%;animation-delay:0s;}
+.background span:nth-child(2){left:20%;animation-delay:3s;}
+.background span:nth-child(3){left:32%;animation-delay:7s;}
+.background span:nth-child(4){left:45%;animation-delay:1s;}
+.background span:nth-child(5){left:58%;animation-delay:9s;}
+.background span:nth-child(6){left:72%;animation-delay:5s;}
+.background span:nth-child(7){left:86%;animation-delay:2s;}
+.background span:nth-child(8){left:95%;animation-delay:11s;}
+
+@keyframes float{
+
+    from{
+
+        transform:translateY(110vh) scale(.2);
+
+        opacity:.2;
+
+    }
+
+    to{
+
+        transform:translateY(-120px) scale(2);
+
+        opacity:.8;
+
+    }
+
+}
+
+/* ===========================
+   Container
+=========================== */
+
+.container{
+
+    width:650px;
+
+    max-width:92%;
+
+    padding:45px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    backdrop-filter:blur(20px);
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.20);
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.35);
+
+    animation:popup .9s ease;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.container::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180%;
+
+    height:180%;
+
+    background:linear-gradient(120deg,
+    transparent,
+    rgba(255,255,255,.15),
+    transparent);
+
+    top:-50%;
+
+    left:-50%;
+
+    animation:shine 6s linear infinite;
+
+}
+
+@keyframes shine{
+
+    from{
+
+        transform:translateX(-100%) rotate(25deg);
+
+    }
+
+    to{
+
+        transform:translateX(100%) rotate(25deg);
+
+    }
+
+}
+
+@keyframes popup{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px) scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+/* ===========================
+   Logo
+=========================== */
+
+.logo{
+
+    width:100px;
+
+    height:100px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#06B6D4,#2563EB);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:45px;
+
+    box-shadow:0 0 35px #06B6D4;
+
+    animation:rocket 2.2s infinite;
+
+}
+
+@keyframes rocket{
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+}
+
+/* ===========================
+   Heading
+=========================== */
+
+h1{
+
+    margin-top:25px;
+
+    font-size:45px;
+
+}
+
+h3{
+
+    margin-top:10px;
+
+    color:#00E5FF;
+
+    font-weight:500;
+
+}
+
+.message{
+
+    margin-top:30px;
+
+    line-height:32px;
+
+    font-size:18px;
+
+    color:#E5E7EB;
+
+}
+
+.highlight{
+
+    color:#FFD54F;
+
+    font-weight:700;
+
+}
+
+/* ===========================
+   Timer
+=========================== */
+
+.timer{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:18px;
+
+    margin-top:35px;
+
+    flex-wrap:wrap;
+
+}
+
+.box{
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.20);
+
+    backdrop-filter:blur(15px);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.4s;
+
+}
+
+.box:hover{
+
+    transform:translateY(-8px) scale(1.05);
+
+    box-shadow:0 15px 35px rgba(0,229,255,.4);
+
+}
+
+.box h2{
+
+    font-size:40px;
+
+    color:#00E5FF;
+
+}
+
+.box span{
+
+    margin-top:8px;
+
+    font-size:15px;
+
+    color:#E5E7EB;
+
+}
+
+/* ===========================
+   Progress
+=========================== */
+
+.progress-area{
+
+    margin-top:40px;
+
+}
+
+.progress-title{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:10px;
+
+    font-size:14px;
+
+}
+
+.progress{
+
+    width:100%;
+
+    height:12px;
+
+    background:rgba(255,255,255,.15);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    width:0;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#06B6D4,#22C55E);
+
+    border-radius:30px;
+
+}
+
+/* ===========================
+   Status
+=========================== */
+
+.status{
+
+    margin-top:35px;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:15px;
+
+}
+
+.status-item{
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:12px;
+
+    padding:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    transition:.3s;
+
+}
+
+.status-item:hover{
+
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.status-item i{
+
+    color:#00E5FF;
+
+    font-size:20px;
+
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+.footer{
+
+    margin-top:35px;
+
+}
+
+.footer p{
+
+    color:#CBD5E1;
+
+    line-height:28px;
+
+}
+
+button{
+
+    margin-top:25px;
+
+    padding:15px 45px;
+
+    border:none;
+
+    border-radius:40px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    background:linear-gradient(90deg,#06B6D4,#2563EB);
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    box-shadow:0 10px 30px rgba(6,182,212,.35);
+
+}
+
+button:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 15px 40px rgba(37,99,235,.5);
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:700px){
+
+.status{
+
+grid-template-columns:1fr;
+
+}
+
+.timer{
+
+gap:12px;
+
+}
+
+.box{
+
+width:95px;
+
+height:95px;
+
+}
+
+.box h2{
+
+font-size:32px;
+
+}
+
+.container{
+
+padding:25px;
+
+}
+
+h1{
+
+font-size:34px;
+
+}
+
+}
+    </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+
+    <!-- Logo -->
+    <div class="logo">
+        <i class="fa-solid fa-rocket"></i>
+    </div>
+
+    <h1>Welcome!</h1>
+
+    <h3>Software Launching Soon</h3>
+
+    <br>
+    <p class="message">
+        
+        Thank you for logging in.
+        <br><br>
+
+        <strong>
+            Our software will be LIVE and fully updated within the next
+            <span class="highlight">48 Hours</span>.
+        </strong>
+    </p>
+
+    <!-- Countdown -->
+    <div class="timer">
+
+        <div class="box">
+            <h2 id="hours">48</h2>
+            <span>Hours</span>
+        </div>
+
+        <div class="box">
+            <h2 id="minutes">00</h2>
+            <span>Minutes</span>
+        </div>
+
+        <div class="box">
+            <h2 id="seconds">00</h2>
+            <span>Seconds</span>
+        </div>
+
+    </div>
+
+    <!-- Progress -->
+
+   
+
+    <!-- Features 
+
+    <div class="status">
+
+        <div class="status-item">
+            <i class="fa-solid fa-server"></i>
+            <span>Preparing Servers</span>
+        </div>
+
+        <div class="status-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Security Configuration</span>
+        </div>
+
+        <div class="status-item">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Deploying Application</span>
+        </div>
+
+        <div class="status-item">
+            <i class="fa-solid fa-bolt"></i>
+            <span>Performance Optimization</span>
+        </div>
+
+    </div>
+-->
+    <!-- Footer 
+
+    <div class="footer">
+
+        <p>
+            🚀 Thank you for your patience.
+            <br>
+            We are preparing an amazing experience for you.
+        </p>
+
+        <button id="enterBtn">
+            <i class="fa-solid fa-circle-check"></i>
+            Okay
+        </button>
+
+    </div>
+-->
+</div>
+
+<script>
+    // ==============================
+// 48 Hours Countdown (Persistent)
+// ==============================
+
+const TOTAL_HOURS = 48;
+const TOTAL_TIME = TOTAL_HOURS * 60 * 60 * 1000;
+
+// LocalStorage se End Time lo
+let endTime = localStorage.getItem("launchEndTime");
+
+if (!endTime) {
+    endTime = new Date().getTime() + TOTAL_TIME;
+    localStorage.setItem("launchEndTime", endTime);
+} else {
+    endTime = parseInt(endTime);
+}
+
+
+// ==============================
+// Status Messages
+// ==============================
+
+const statusMessages = [
+    "🚀 Preparing Servers...",
+    "🔒 Configuring Security...",
+    "☁ Deploying Application...",
+    "⚡ Optimizing Performance...",
+    "🧪 Running Final Tests...",
+    "🎯 Almost Ready..."
+];
+
+let statusIndex = 0;
+
+setInterval(() => {
+
+    const statusItems = document.querySelectorAll(".status-item span");
+
+    statusItems.forEach((item, index) => {
+
+        item.innerHTML =
+            statusMessages[(statusIndex + index) % statusMessages.length];
+
+    });
+
+    statusIndex++;
+
+}, 8000);
+
+
+// ==============================
+// Countdown Timer
+// ==============================
+
+const timer = setInterval(() => {
+
+    const now = new Date().getTime();
+
+    const distance = endTime - now;
+
+    // Countdown Complete
+    if (distance <= 0) {
+
+        clearInterval(timer);
+
+        localStorage.removeItem("launchEndTime");
+
+        document.querySelector(".timer").innerHTML = `
+            <div style="
+                width:100%;
+                padding:30px;
+                border-radius:20px;
+                background:rgba(34,197,94,.2);
+                border:1px solid #22C55E;
+            ">
+                <h1 style="color:#22C55E;">🎉 SOFTWARE IS LIVE</h1>
+
+                <p style="margin-top:15px;font-size:18px;">
+                    Thank you for waiting.
+                    <br>
+                    Your software is now available.
+                </p>
+            </div>
+        `;
+
+        document.getElementById("progressBar").style.width = "100%";
+        document.getElementById("percent").innerHTML = "100%";
+
+        return;
+    }
+
+    // Time Calculation
+    const hours = Math.floor(distance / (1000 * 60 * 60));
+
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) / (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+    );
+
+    document.getElementById("hours").innerHTML =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").innerHTML =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").innerHTML =
+        String(seconds).padStart(2, "0");
+
+
+    // ==============================
+    // Progress Bar
+    // ==============================
+
+    const passed = TOTAL_TIME - distance;
+
+    const percentage = Math.floor((passed / TOTAL_TIME) * 100);
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("percent").innerHTML =
+        percentage + "%";
+
+}, 1000);
+
+
+// ==============================
+// Button Animation
+// ==============================
+
+const btn = document.getElementById("enterBtn");
+
+btn.addEventListener("click", () => {
+
+    btn.innerHTML = "✔ Thank You";
+
+    btn.style.background =
+        "linear-gradient(90deg,#22C55E,#16A34A)";
+
+    btn.style.transform = "scale(1.05)";
+
+    setTimeout(() => {
+
+        btn.innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> Okay';
+
+        btn.style.background =
+            "linear-gradient(90deg,#06B6D4,#2563EB)";
+
+        btn.style.transform = "scale(1)";
+
+    }, 2000);
+
+});
+
+
+// ==============================
+// Mouse Glow Effect
+// ==============================
+
+document.addEventListener("mousemove", (e) => {
+
+    document.body.style.background = `
+    radial-gradient(circle at ${e.clientX}px ${e.clientY}px,
+    rgba(0,229,255,.12),
+    transparent 300px),
+    linear-gradient(135deg,#020617,#0F172A,#1D4ED8)`;
+
+});
+
+
+// ==============================
+// Console
+// ==============================
+
+console.log("🚀 Welcome Page Loaded Successfully");
+</script>
+
+</body>
+</html>

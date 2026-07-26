@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team View - Project Management</title>
+    <link rel="stylesheet" href="UserDashboard.css">
+    <link rel="stylesheet" href="teamview.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="teamview-container">
+        <!-- Header with Back and Add Buttons -->
+        <div class="teamview-header">
+            <button class="btn-back" onclick="goToDashboard()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </button>
+            <!--     
+            <h1 class="page-title">Team View</h1>
+            <button class="btn-add" onclick="openTeamMemberForm()">
+                <i class="fas fa-user-plus"></i>
+                Add Team Member
+            </button>
+            -->
+        </div>
+
+        <!-- Team Members Table -->
+        <div class="table-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Team Members</h3>
+                    <span class="member-count" id="memberCount">0 Members</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="teamMembersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Roll Number</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Section</th>
+                                    <th>Team Leader</th>
+                                    <th>Role</th>
+                                  
+                                </tr>
+                            </thead>
+                            <tbody id="teamMembersBody">
+                                <!-- Team members will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="emptyState">
+                        <i class="fas fa-users"></i>
+                        <p>No team members added yet. Click "Add Team Member" to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Team Member Modal -->
+        <div id="teamMemberModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add Team Member</h3>
+                    <button class="close-btn" onclick="closeTeamMemberForm()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="teamMemberForm">
+                        <div class="form-group">
+                            <label for="rollno">Roll Number</label>
+                            <input type="text" id="rollno" name="rollno" required placeholder="Enter roll number">
+                        </div>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter member name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="section">Section</label>
+                            <input type="text" id="section" name="section" required placeholder="Enter section">
+                        </div>
+                        <div class="form-group">
+                            <label for="tl">Team Leader</label>
+                            <input type="text" id="tl" name="tl" required placeholder="Enter team leader">
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Role</label>
+                            <input type="text" id="role" name="role" required placeholder="Enter role">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="closeTeamMemberForm()">Cancel</button>
+                            <button type="submit" class="btn-primary" id="submitBtn">Add Member</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="UserTeamView.js"></script>
+</body>
+</html>

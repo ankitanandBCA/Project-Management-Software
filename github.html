@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Links - Project Management</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="github.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="github-container">
+        <!-- Header with Back and Add Buttons -->
+        <div class="github-header">
+            <button class="btn-back" onclick="goToDashboard()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </button>
+            <h1 class="page-title">GitHub Links</h1>
+            <button class="btn-add" onclick="openGithubForm()">
+                <i class="fas fa-plus"></i>
+                Add GitHub
+            </button>
+        </div>
+
+        <!-- GitHub Links Table -->
+        <div class="table-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>GitHub Profiles</h3>
+                    <span class="github-count" id="githubCount">0 Profiles</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="githubTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Roll No</th>
+                                    <th>GitHub Link</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="githubBody">
+                                <!-- GitHub profiles will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="emptyState">
+                        <i class="fab fa-github"></i>
+                        <p>No GitHub profiles added yet. Click "Add GitHub" to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add GitHub Modal -->
+        <div id="githubModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add GitHub Profile</h3>
+                    <button class="close-btn" onclick="closeGithubForm()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="githubForm">
+                        <div class="form-group">
+                            <label for="githubId">ID</label>
+                            <input type="text" id="githubId" name="githubId" required placeholder="Enter ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="githubName">Name</label>
+                            <input type="text" id="githubName" name="githubName" required placeholder="Enter name">
+                        </div>
+                        <div class="form-group">
+                            <label for="githubRoll">Roll No</label>
+                            <input type="text" id="githubRoll" name="githubRoll" required placeholder="Enter roll number">
+                        </div>
+                        <div class="form-group">
+                            <label for="githubLink">GitHub Link</label>
+                            <input type="url" id="githubLink" name="githubLink" required placeholder="https://github.com/username">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="closeGithubForm()">Cancel</button>
+                            <button type="submit" class="btn-primary">Add GitHub</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="github.js"></script>
+</body>
+</html>
